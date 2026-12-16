@@ -12,6 +12,10 @@ Allow: /payments.html
 Allow: /mobile-app.html
 Allow: /about-us.html
 Allow: /faq.html
+Allow: /terms.html
+Allow: /privacy.html
+Allow: /responsible-gambling.html
+Allow: /blogs/
 
 # Sitemap location (required for search engines)
 Sitemap: https://nice88asia.com/sitemap.xml

@@ -183,6 +183,8 @@ function renderArticle(normalized, opts = {}) {
       : opts.blogs?.length
         ? injectInternalLinks(articleBodyRaw, opts.blogs, normalized.slug, {
             relatedSlugs: new Set(normalized.related_posts || []),
+            maxLinks: 14,
+            maxExternal: 3,
           })
         : articleBodyRaw;
 

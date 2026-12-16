@@ -1016,7 +1016,8 @@ a:hover {
     max-width: 28rem;
 }
 
-.footer-eco .footer__column h4 {
+.footer-eco .footer__column h4,
+.footer-eco .footer__column-title {
     font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 700;
@@ -1033,6 +1034,14 @@ a:hover {
 .footer-eco .footer-licence {
     padding: 1.5rem 0;
     border-top: 1px solid rgba(165, 29, 215, 0.12);
+}
+
+.footer-eco .footer__affiliate-disclosure {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0 0 1rem;
+    max-width: 48rem;
 }
 
 .footer-licence {
@@ -1301,6 +1310,7 @@ body.nav-menu-open {
 .infographic-item__value,
 .infographic-item__label,
 .step__body h4,
+.step__title,
 .content-page__content h2,
 .content-page__content h3 {
     color: var(--text-moss);
@@ -1340,8 +1350,12 @@ body.nav-menu-open {
     box-shadow: var(--shadow-soft);
 }
 
-.step__body h4 {
+.step__body h4,
+.step__title {
     color: var(--text-moss);
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
 }
 
 .step__body p {

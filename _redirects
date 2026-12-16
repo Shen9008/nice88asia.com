@@ -11,3 +11,15 @@
 /blog /blogs/ 301
 /blog/ /blogs/ 301
 /blog/* /blogs/:splat 301
+/slots /slots.html 200
+/live-casino /live-casino.html 200
+/table-games /table-games.html 200
+/sports /sports-betting.html 200
+/payments /payments.html 200
+/mobile /mobile-app.html 200
+/about /about-us.html 200
+/blogs /blogs/index.html 200
+/faq /faq.html 200
+/responsible-gaming /responsible-gambling.html 200
+/terms /terms.html 200
+/privacy /privacy.html 200

@@ -7,9 +7,11 @@ const ROOT = path.resolve(__dirname, '..');
 const BLOG_DIR = path.join(ROOT, 'blogs');
 
 const PROSE_REGEX =
-  /<div class="article-prose(?: [^"]*)?">\s*([\s\S]*?)\s*<\/div>\s*<\/div>\s*\n\s*<section class="blog-article-cta"/;
+  /<div class="article-prose(?: [^"]*)?">\s*([\s\S]*?)\s*<\/div>\s*<\/div>\s*\n\s*(?:<aside class="blog-eeat-sources"[\s\S]*?<\/aside>\s*)?<section class="blog-article-cta"/;
 const PROSE_REGEX_ALT =
-  /<div class="article-prose(?: [^"]*)?">\s*([\s\S]*?)\s*<\/div>\s*<\/div>\s*\n\s*<section class="[^"]*blog-inline-cta[^"]*"/;const INTERNAL_LINK_RE = /href="\/blogs\/([^/"]+)\//g;
+  /<div class="article-prose(?: [^"]*)?">\s*([\s\S]*?)\s*<\/div>\s*<\/div>\s*\n\s*<section class="[^"]*blog-inline-cta[^"]*"/;
+const INTERNAL_BLOG_RE = /href="\/blogs\/([^/"]+)\//g;
+const INTERNAL_HUB_RE = /href="\/(slots|live-casino|table-games|sports|payments|mobile|faq|about|responsible-gaming|terms|privacy)\//g;
 
 function getArticlePaths() {
   const entries = fs.readdirSync(BLOG_DIR, { withFileTypes: true });
@@ -37,11 +39,13 @@ function auditFile(filePath) {
   const proseHtml = match[1];
   const linkedSlugs = [];
   let m;
-  while ((m = INTERNAL_LINK_RE.exec(proseHtml)) !== null) {
+  while ((m = INTERNAL_BLOG_RE.exec(proseHtml)) !== null) {
     linkedSlugs.push(m[1]);
   }
+  const hubLinks = (proseHtml.match(INTERNAL_HUB_RE) || []).length;
+  const external = (proseHtml.match(/href="https:\/\/www\.(ecogra|itechlabs|begambleaware)/g) || []).length;
 
-  return { slug, count: linkedSlugs.length, linkedSlugs };
+  return { slug, count: linkedSlugs.length + hubLinks, linkedSlugs, hubLinks, external };
 }
 
 function run() {

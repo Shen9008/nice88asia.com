@@ -3798,3 +3798,68 @@ nav.blog-toc ol.blog-toc__list>li a:hover {
     margin: 0 0 1.15rem;
     line-height: 1.55;
 }
+
+.blog-sidebar-hub-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem 0.75rem;
+    font-size: 0.82rem;
+}
+
+.blog-sidebar-hub-list a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.blog-sidebar-hub-list a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.blog-eeat-sources,
+.hub-explore-strip,
+.hub-featured-guides {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(var(--primary-rgb), 0.12);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.hub-explore-strip__label {
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 0.65rem;
+}
+
+.hub-explore-strip__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+
+.hub-explore-strip__links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.88rem;
+}
+
+.hub-explore-strip__links a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.hub-featured-guides a {
+    color: var(--text-secondary);
+}
+
+.hub-featured-guides a:hover {
+    color: var(--primary);
+}

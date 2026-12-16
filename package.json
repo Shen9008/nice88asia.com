@@ -19,6 +19,7 @@
     "sync:doctor": "node scripts/sync-doctor.js",
     "backfill": "node scripts/backfill-internal-links.js",
     "backfill:force": "node scripts/backfill-internal-links.js --force",
+    "links:enhance": "node scripts/enhance-page-linking.js && node scripts/backfill-internal-links.js --force && node scripts/patch-blog-linking-blocks.js",
     "audit:links": "node scripts/audit-internal-links.js",
     "rebuild:blogs": "node scripts/rebuild-blog-pages.js",
     "build:blogs": "node build/sync-blog-output.js",

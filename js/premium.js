@@ -96,16 +96,23 @@
     var counters = rootSection.querySelectorAll('[data-count]');
 
     function animateCounter(el) {
-      var target = parseInt(el.getAttribute('data-count'), 10);
+      var target = parseFloat(el.getAttribute('data-count'), 10);
       var suffix = el.getAttribute('data-suffix') || '';
+      var prefix = el.getAttribute('data-prefix') || '';
       if (isNaN(target)) return;
-      var start = 0;
+      var start = parseFloat(el.getAttribute('data-animate-from'), 10);
+      if (isNaN(start)) start = parseFloat(el.getAttribute('data-start'), 10);
+      if (isNaN(start)) start = Math.max(0, target * 0.85);
+      var decimals = (String(target).split('.')[1] || '').length;
       var dur = 1800;
       var t0 = performance.now();
       function step(now) {
         var p = Math.min((now - t0) / dur, 1);
         var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(start + (target - start) * eased) + suffix;
+        var val = start + (target - start) * eased;
+        var text =
+          decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+        el.textContent = prefix + text + suffix;
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);

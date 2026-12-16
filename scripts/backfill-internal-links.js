@@ -10,7 +10,7 @@ const BLOGS_JSON_PATH = path.join(ROOT, 'assets/data/blogs.json');
 
 // Match article body through </div></div> before the CTA (layout matches current blog templates)
 const PROSE_REGEX =
-  /<div class="article-prose(?: [^"]*)?">\s*([\s\S]*?)\s*<\/div>\s*<\/div>\s*\n\s*<section class="blog-article-cta"/;
+  /<div class="article-prose(?: [^"]*)?">\s*([\s\S]*?)\s*<\/div>\s*<\/div>\s*\n\s*(?:<aside class="blog-eeat-sources"[\s\S]*?<\/aside>\s*)?<section class="blog-article-cta"/;
 const PROSE_REGEX_ALT =
   /<div class="article-prose(?: [^"]*)?">\s*([\s\S]*?)\s*<\/div>\s*<\/div>\s*\n\s*<section class="[^"]*blog-inline-cta[^"]*"/;
 
@@ -76,7 +76,11 @@ function backfillFile(filePath, blogs, force) {
 
   const blogEntry = blogs.find((b) => b.slug === slug);
   const relatedSlugs = new Set(blogEntry?.related_posts || []);
-  let injected = injectInternalLinks(innerHtml, blogs, slug, { relatedSlugs });
+  let injected = injectInternalLinks(innerHtml, blogs, slug, {
+    relatedSlugs,
+    maxLinks: 14,
+    maxExternal: 3,
+  });
   if (countInternalBlogLinks(injected) === 0) {
     injected = appendRelatedReading(injected, blogEntry, blogs);
   }
